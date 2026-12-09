@@ -4,76 +4,109 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172554">
-  <meta name="description" content="BENNY ACADEMY - Learn every day with free lessons, notes and quizzes.">
+  <meta name="description" content="BENNY ACADEMY - Learn, practise and grow.">
   <title>BENNY ACADEMY</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="BENNY ACADEMY home">
-      <span class="brand-mark">B</span><span>BENNY <b>ACADEMY</b></span>
-    </a>
-    <button id="installBtn" class="button button-light hidden" type="button">Install app</button>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">B</span><span>BENNY <b>ACADEMY</b><small id="brandTag">LEARN • PRACTISE • GROW</small></span></a>
+  <div class="top-actions">
+    <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option></select>
+    <button id="loginOpen" class="btn btn-light">Login</button>
+    <button id="logoutBtn" class="btn btn-light hidden">Logout</button>
+  </div>
+</header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">YOUR FREE LEARNING SPACE</p>
-        <h1>Learn something<br><span>new every day.</span></h1>
-        <p class="hero-copy">Simple lessons, quick notes and practice quizzes — all in one place.</p>
-        <a class="button button-primary" href="#courses">Explore courses</a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-circle"></div><div class="art-book">📚</div><div class="art-star">✦</div>
-      </div>
-    </section>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow" data-i18n="welcome">YOUR FREE LEARNING SPACE</p>
+      <h1 data-i18n="heroTitle">Learn something new every day.</h1>
+      <p data-i18n="heroSub">Courses, videos, PDF notes, exams and certificates in one place.</p>
+      <a class="btn btn-white" href="#courses" data-i18n="explore">Explore courses</a>
+    </div>
+    <div class="hero-icon">📚</div>
+  </section>
 
-    <section class="stats" aria-label="Your learning progress">
-      <article class="stat-card"><span class="stat-icon">📘</span><div><strong id="completedCount">0</strong><small>Lessons completed</small></div></article>
-      <article class="stat-card"><span class="stat-icon">🧠</span><div><strong id="quizCount">0</strong><small>Quizzes completed</small></div></article>
-      <article class="stat-card"><span class="stat-icon">⭐</span><div><strong id="bestScore">—</strong><small>Best quiz score</small></div></article>
-    </section>
+  <section id="authNotice" class="notice">Connect Supabase using <code>config.js</code> to enable accounts, cloud courses and exams. See README.md.</section>
 
-    <section class="section" id="courses">
-      <div class="section-heading">
-        <div><p class="eyebrow">START LEARNING</p><h2>Explore courses</h2></div>
-        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search courses..." aria-label="Search courses"></label>
-      </div>
-      <div id="courseGrid" class="course-grid"></div>
-    </section>
+  <section id="dashboard" class="stats hidden">
+    <article><strong id="myPoints">0</strong><span data-i18n="points">My points</span></article>
+    <article><strong id="myCompleted">0</strong><span data-i18n="completed">Lessons completed</span></article>
+    <article><strong id="myCertificates">0</strong><span data-i18n="certificates">Certificates</span></article>
+  </section>
 
-    <section class="section split-section">
-      <div class="panel">
-        <p class="eyebrow">QUICK REVISION</p><h2>Your study notes</h2>
-        <p class="muted">Write reminders, formulas or important points. Notes stay on this device.</p>
-        <textarea id="notesInput" rows="5" placeholder="Write your notes here..."></textarea>
-        <button id="saveNotes" class="button button-primary" type="button">Save notes</button>
-        <span id="notesStatus" class="status" role="status"></span>
-      </div>
-      <div class="panel tip-panel">
-        <div class="tip-icon">💡</div><p class="eyebrow">STUDY TIP</p><h2>Small steps add up.</h2>
-        <p class="muted">Choose one lesson, focus for 20 minutes, then test what you remember with a quiz.</p>
-        <a href="#courses" class="text-link">Choose a lesson →</a>
-      </div>
-    </section>
-    <footer><b>BENNY ACADEMY</b><span>Learn • Practise • Grow</span><small>Free learning project. Your progress and notes are stored locally on this device.</small></footer>
-  </main>
+  <section class="section" id="courses">
+    <div class="section-head"><div><p class="eyebrow" data-i18n="learn">LEARN</p><h2 data-i18n="courses">Courses</h2></div>
+      <input id="courseSearch" type="search" placeholder="Search courses..." aria-label="Search courses">
+    </div>
+    <div id="courseGrid" class="grid"><div class="empty">Loading courses…</div></div>
+  </section>
 
-  <dialog id="lessonDialog" class="modal">
-    <div class="modal-head"><div><p class="eyebrow" id="lessonCourse"></p><h2 id="lessonTitle"></h2></div><button class="icon-button" id="closeLesson" aria-label="Close">×</button></div>
-    <div id="lessonBody" class="lesson-body"></div>
-    <div class="modal-actions"><button id="completeLesson" class="button button-primary" type="button">Mark as completed</button></div>
-  </dialog>
+  <section class="section two-col">
+    <article class="panel"><p class="eyebrow" data-i18n="rankings">COMMUNITY</p><h2 data-i18n="leaderboard">Student leaderboard</h2><div id="leaderboard"><p class="muted">Sign in and connect the database to see rankings.</p></div></article>
+    <article class="panel"><p class="eyebrow" data-i18n="yourSpace">YOUR SPACE</p><h2 data-i18n="myCertificates">My certificates</h2><div id="certificateList"><p class="muted">Complete a course exam to earn a certificate.</p></div></article>
+  </section>
 
-  <dialog id="quizDialog" class="modal">
-    <div class="modal-head"><div><p class="eyebrow">QUICK QUIZ</p><h2 id="quizTitle">Test your knowledge</h2></div><button class="icon-button" id="closeQuiz" aria-label="Close">×</button></div>
-    <div id="quizBody"></div>
-    <div class="modal-actions"><button id="submitQuiz" class="button button-primary" type="button">Check answers</button></div>
-    <p id="quizResult" class="quiz-result" role="status"></p>
-  </dialog>
-  <script src="app.js"></script>
-</body>
-</html>
+  <section id="adminPanel" class="section panel hidden">
+    <div class="section-head"><div><p class="eyebrow">OWNER AREA</p><h2>Admin panel</h2></div><span class="pill">ADMIN</span></div>
+    <p class="muted">Add courses, lessons, videos and PDF study materials. Only accounts promoted to admin in Supabase can use this area.</p>
+    <form id="courseForm" class="admin-form">
+      <h3>Add a course</h3>
+      <label>Course title<input name="title" required maxlength="100" placeholder="e.g. Python Basics"></label>
+      <label>Description<textarea name="description" required rows="2" maxlength="500"></textarea></label>
+      <label>Level<input name="level" value="Beginner" required></label>
+      <button class="btn btn-primary">Create course</button>
+    </form>
+    <form id="lessonForm" class="admin-form">
+      <h3>Add lesson / video / PDF</h3>
+      <label>Course<select name="course_id" id="adminCourseSelect" required></select></label>
+      <label>Lesson title<input name="title" required></label>
+      <label>Lesson content<textarea name="content" rows="4" placeholder="Lesson text or HTML-free notes"></textarea></label>
+      <label>Video URL (YouTube link, optional)<input name="video_url" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+      <label>PDF study material (optional)<input name="pdf" type="file" accept="application/pdf"></label>
+      <button class="btn btn-primary">Add lesson</button>
+    </form>
+    <form id="examForm" class="admin-form">
+      <h3>Add a multiple-choice exam question</h3>
+      <label>Course<select name="course_id" id="examCourseSelect" required></select></label>
+      <label>Question<input name="question" required></label>
+      <label>Option A<input name="a" required></label><label>Option B<input name="b" required></label>
+      <label>Option C<input name="c" required></label><label>Option D<input name="d" required></label>
+      <label>Correct option<select name="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+      <button class="btn btn-primary">Add exam question</button>
+    </form>
+    <div><h3>Your courses</h3><div id="adminCourseList"></div></div>
+  </section>
+  <footer><b>BENNY ACADEMY</b><span>Learn • Practise • Grow</span><small>Educational starter platform. Use original or properly licensed study materials.</small></footer>
+</main>
+
+<dialog id="authDialog" class="modal">
+  <div class="modal-head"><div><p class="eyebrow">WELCOME</p><h2>Student login</h2></div><button class="x" data-close="authDialog">×</button></div>
+  <form id="authForm">
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+    <div class="row"><button class="btn btn-primary" type="submit" name="mode" value="login">Login with email</button><button class="btn btn-outline" type="submit" name="mode" value="signup">Create account</button></div>
+  </form>
+  <button id="googleLogin" class="btn btn-google">Continue with Google</button>
+  <p id="authMessage" class="message" role="status"></p>
+</dialog>
+
+<dialog id="courseDialog" class="modal wide">
+  <div class="modal-head"><div><p class="eyebrow" id="courseLevel"></p><h2 id="courseTitle"></h2></div><button class="x" data-close="courseDialog">×</button></div>
+  <div id="courseLessons"></div>
+  <div class="modal-actions"><button id="startExam" class="btn btn-primary">Take course exam</button></div>
+</dialog>
+
+<dialog id="examDialog" class="modal">
+  <div class="modal-head"><div><p class="eyebrow">ASSESSMENT</p><h2 id="examTitle">Course exam</h2></div><button class="x" data-close="examDialog">×</button></div>
+  <form id="examQuestions"></form><div class="modal-actions"><button id="submitExam" class="btn btn-primary">Submit exam</button></div>
+  <p id="examResult" class="message"></p>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
