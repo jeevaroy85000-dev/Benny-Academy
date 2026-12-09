@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="BENNY ACADEMY - Learn every day with free lessons, notes and quizzes.">
+  <title>BENNY ACADEMY</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BENNY ACADEMY home">
+      <span class="brand-mark">B</span><span>BENNY <b>ACADEMY</b></span>
+    </a>
+    <button id="installBtn" class="button button-light hidden" type="button">Install app</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR FREE LEARNING SPACE</p>
+        <h1>Learn something<br><span>new every day.</span></h1>
+        <p class="hero-copy">Simple lessons, quick notes and practice quizzes — all in one place.</p>
+        <a class="button button-primary" href="#courses">Explore courses</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div><div class="art-book">📚</div><div class="art-star">✦</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Your learning progress">
+      <article class="stat-card"><span class="stat-icon">📘</span><div><strong id="completedCount">0</strong><small>Lessons completed</small></div></article>
+      <article class="stat-card"><span class="stat-icon">🧠</span><div><strong id="quizCount">0</strong><small>Quizzes completed</small></div></article>
+      <article class="stat-card"><span class="stat-icon">⭐</span><div><strong id="bestScore">—</strong><small>Best quiz score</small></div></article>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="section-heading">
+        <div><p class="eyebrow">START LEARNING</p><h2>Explore courses</h2></div>
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search courses..." aria-label="Search courses"></label>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+    </section>
+
+    <section class="section split-section">
+      <div class="panel">
+        <p class="eyebrow">QUICK REVISION</p><h2>Your study notes</h2>
+        <p class="muted">Write reminders, formulas or important points. Notes stay on this device.</p>
+        <textarea id="notesInput" rows="5" placeholder="Write your notes here..."></textarea>
+        <button id="saveNotes" class="button button-primary" type="button">Save notes</button>
+        <span id="notesStatus" class="status" role="status"></span>
+      </div>
+      <div class="panel tip-panel">
+        <div class="tip-icon">💡</div><p class="eyebrow">STUDY TIP</p><h2>Small steps add up.</h2>
+        <p class="muted">Choose one lesson, focus for 20 minutes, then test what you remember with a quiz.</p>
+        <a href="#courses" class="text-link">Choose a lesson →</a>
+      </div>
+    </section>
+    <footer><b>BENNY ACADEMY</b><span>Learn • Practise • Grow</span><small>Free learning project. Your progress and notes are stored locally on this device.</small></footer>
+  </main>
+
+  <dialog id="lessonDialog" class="modal">
+    <div class="modal-head"><div><p class="eyebrow" id="lessonCourse"></p><h2 id="lessonTitle"></h2></div><button class="icon-button" id="closeLesson" aria-label="Close">×</button></div>
+    <div id="lessonBody" class="lesson-body"></div>
+    <div class="modal-actions"><button id="completeLesson" class="button button-primary" type="button">Mark as completed</button></div>
+  </dialog>
+
+  <dialog id="quizDialog" class="modal">
+    <div class="modal-head"><div><p class="eyebrow">QUICK QUIZ</p><h2 id="quizTitle">Test your knowledge</h2></div><button class="icon-button" id="closeQuiz" aria-label="Close">×</button></div>
+    <div id="quizBody"></div>
+    <div class="modal-actions"><button id="submitQuiz" class="button button-primary" type="button">Check answers</button></div>
+    <p id="quizResult" class="quiz-result" role="status"></p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
